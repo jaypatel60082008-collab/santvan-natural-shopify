@@ -1,0 +1,14 @@
+<section class="grid">
+  <h2>Featured Products</h2>
+  <div class="products">
+  {% for product in collections.all.products limit:4 %}
+    <div class="card">
+      <a href="{{ product.url }}">
+        <img src="{{ product.featured_image | image_url: width: 400 }}">
+        <h3>{{ product.title }}</h3>
+        <p>{{ product.price | money }}</p>
+      </a>
+    </div>
+  {% endfor %}
+  </div>
+</section>
